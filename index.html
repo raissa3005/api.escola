@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SENAI - Disciplinas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-200 flex items-center justify-center min-h-screen p-4">
+  <div class="bg-white p-8 rounded-lg w-full max-w-3xl shadow-md">
+    <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">
+      Buscar Disciplinas
+    </h1>
+
+    <!-- Barra de pesquisa -->
+    <div class="flex items-center space-x-2 mb-6">
+      <input type="text" id="campoPesquisa" 
+             class="w-full p-3 border border-gray-300 rounded-md" 
+             placeholder="Digite o nome da disciplina...">
+      <button id="btnPesquisar" 
+              class="bg-blue-600 text-white font-bold py-3 px-6 rounded-md hover:bg-blue-700">
+        Pesquisar
+      </button>
+    </div>
+
+    <!-- Lista de disciplinas -->
+    <div id="disciplinas-lista" class="space-y-4 mt-4"></div>
+  </div>
+
+  <script>
+    // Array com várias disciplinas
+    const disciplinas = [
+      {
+        id: 205,
+        nome: "Química Orgânica",
+        professor: "Profa. Ana Mendes",
+        area_conhecimento: "Ciências da Natureza",
+        carga_horaria_semanal: 5,
+        ementa: "Estudo das estruturas, propriedades e reações de compostos baseados em carbono, com foco em hidrocarbonetos e funções orgânicas."
+      },
+      {
+        id: 310,
+        nome: "Matemática Aplicada",
+        professor: "Prof. João Silva",
+        area_conhecimento: "Matemática",
+        carga_horaria_semanal: 4,
+        ementa: "Aplicações práticas da matemática em problemas do cotidiano e contextos técnicos."
+      },
+      {
+        id: 412,
+        nome: "Física Experimental",
+        professor: "Profa. Maria Souza",
+        area_conhecimento: "Ciências da Natureza",
+        carga_horaria_semanal: 3,
+        ementa: "Experimentos práticos em mecânica, óptica e eletricidade."
+      },
+      {
+        id: 501,
+        nome: "Programação Web",
+        professor: "Prof. Carlos Oliveira",
+        area_conhecimento: "Tecnologia da Informação",
+        carga_horaria_semanal: 6,
+        ementa: "Desenvolvimento de páginas e aplicações web com HTML, CSS e JavaScript."
+      },
+      {
+        id: 528,
+        nome: "Banco de Dados",
+        professor: "Profa. Fernanda Lima",
+        area_conhecimento: "Tecnologia da Informação",
+        carga_horaria_semanal: 5,
+        ementa: "Modelagem, criação e manipulação de bancos de dados relacionais."
+      },
+      {
+        id: 612,
+        nome: "Eletricidade Básica",
+        professor: "Prof. André Martins",
+        area_conhecimento: "Engenharia Elétrica",
+        carga_horaria_semanal: 4,
+        ementa: "Princípios fundamentais de corrente, tensão, potência e circuitos elétricos."
+      },
+      {
+        id: 703,
+        nome: "Gestão de Projetos",
+        professor: "Profa. Cláudia Torres",
+        area_conhecimento: "Administração",
+        carga_horaria_semanal: 3,
+        ementa: "Planejamento, execução e monitoramento de projetos técnicos e acadêmicos."
+      },
+      {
+        id: 815,
+        nome: "Educação Ambiental",
+        professor: "Prof. Paulo Henrique",
+        area_conhecimento: "Ciências Humanas",
+        carga_horaria_semanal: 2,
+        ementa: "Estudo de práticas sustentáveis e preservação ambiental."
+      },
+      {
+        id: 920,
+        nome: "Inglês Técnico",
+        professor: "Profa. Juliana Castro",
+        area_conhecimento: "Línguas Estrangeiras",
+        carga_horaria_semanal: 3,
+        ementa: "Vocabulário técnico aplicado em manuais, softwares e contextos profissionais."
+      },
+      {
+        id: 1001,
+        nome: "Automação Industrial",
+        professor: "Prof. Ricardo Almeida",
+        area_conhecimento: "Engenharia de Controle e Automação",
+        carga_horaria_semanal: 6,
+        ementa: "Sistemas automatizados, sensores, controladores lógicos programáveis e robótica aplicada."
+      }
+    ];
+
+    const campoPesquisa = document.getElementById("campoPesquisa");
+    const btnPesquisar = document.getElementById("btnPesquisar");
+    const listaDiv = document.getElementById("disciplinas-lista");
+
+    // Função para exibir disciplinas
+    function exibirDisciplinas(lista) {
+      listaDiv.innerHTML = "";
+
+      if (lista.length === 0) {
+        listaDiv.innerHTML = '<p class="text-center text-gray-600">Nenhuma disciplina encontrada.</p>';
+        return;
+      }
+
+      lista.forEach(d => {
+        const disciplinaHTML = `
+          <div class="bg-gray-50 p-4 rounded-md shadow-sm border border-gray-200">
+            <p class="text-xl font-semibold text-gray-800">${d.nome}</p>
+            <p class="text-md text-gray-600"><strong>ID:</strong> ${d.id}</p>
+            <p class="text-md text-gray-600"><strong>Professor(a):</strong> ${d.professor}</p>
+            <p class="text-md text-gray-600"><strong>Área:</strong> ${d.area_conhecimento}</p>
+            <p class="text-md text-gray-600"><strong>Carga Horária:</strong> ${d.carga_horaria_semanal}h</p>
+            <p class="text-md text-gray-600 mt-2"><strong>Ementa:</strong> ${d.ementa}</p>
+          </div>
+        `;
+        listaDiv.innerHTML += disciplinaHTML;
+      });
+    }
+
+    // Função para pesquisar
+    function pesquisar() {
+      const termo = campoPesquisa.value.toLowerCase();
+      const filtradas = disciplinas.filter(d => d.nome.toLowerCase().includes(termo));
+      exibirDisciplinas(filtradas);
+    }
+
+    // Eventos
+    btnPesquisar.addEventListener("click", pesquisar);
+    campoPesquisa.addEventListener("keyup", (e) => {
+      if (e.key === "Enter") pesquisar();
+    });
+
+    // Mostrar todas ao carregar
+    exibirDisciplinas(disciplinas);
+  </script>
+</body>
+</html>
